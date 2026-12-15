@@ -1,7 +1,7 @@
 """
 VivaBuddy Fetch.ai Agentverse + ASI:One Agent
 Implements AgentChatProtocol so any student can hire VivaBuddy directly on ASI:One.
-Powered by Nebius Token Factory open models with live model & response-time telemetry.
+Powered by VivaBuddy open models with live model & response-time telemetry.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def _format_scorecard_markdown(result: dict) -> str:
         f"### Weak Topics to Fix\n{weak}\n\n"
         f"### 5 Examiner Trap Questions\n{traps}\n\n"
         f"**Shareable Scorecard Link:** {scorecard_url}\n\n"
-        f"_Powered by Nebius Token Factory · Model: `{result['model_id']}` · Response time: `{result['latency_sec']}s`_"
+        f"_Powered by VivaBuddy · Model: `{result['model_id']}` · Response time: `{result['latency_sec']}s`_"
     )
 
 
@@ -122,7 +122,7 @@ async def handle_chat_message(ctx: Context, sender: str, msg: ChatMessage):
             reply = (
                 f"**VivaBuddy ({persona.title()} Mode)** — Let's begin! *(Reply `scorecard` anytime to finish early.)*\n\n"
                 f"{res['examiner_message']}\n\n"
-                f"_Nebius Token Factory · Model: `{res['model_id']}` · `{res['latency_sec']}s`_"
+                f"_VivaBuddy · Model: `{res['model_id']}` · `{res['latency_sec']}s`_"
             )
             await ctx.send(sender, _make_chat_reply(reply, end_session=False))
             return
@@ -146,7 +146,7 @@ async def handle_chat_message(ctx: Context, sender: str, msg: ChatMessage):
             )
             reply = (
                 f"{bluff_banner}{res['examiner_message']}\n\n"
-                f"_Nebius Token Factory · Model: `{res['model_id']}` · `{res['latency_sec']}s`_"
+                f"_VivaBuddy · Model: `{res['model_id']}` · `{res['latency_sec']}s`_"
             )
             await ctx.send(sender, _make_chat_reply(reply, end_session=False))
 
